@@ -1,0 +1,153 @@
+{
+  "clauses": [
+    {
+      "excerpt": "p is prime",
+      "id": "firstprime",
+      "lean_fragment": "p.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "reverse of a prime",
+      "id": "secondprime",
+      "lean_fragment": "r.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "q is the reverse of a prime",
+      "id": "reverse",
+      "lean_fragment": "Nat.ofDigits 10 (Nat.digits 10 m).reverse",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n = p + q",
+      "id": "addition",
+      "lean_fragment": "p + israelReverse r = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) is the number of ways",
+      "id": "domain",
+      "lean_fragment": "∀ n : ℕ, 0 < n → israelAddends n = israelTest n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "primerange(2, n)",
+      "id": "below",
+      "lean_fragment": "(List.range n).filter",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(q:=n-p)%10",
+      "id": "nonzero",
+      "lean_fragment": "(n - p) % 10 ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "isprime(int(str(q)[::-1]))",
+      "id": "test",
+      "lean_fragment": "(israelReverse (n - p)).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0,0,0,1,2,1,2,2,2,3,0,2,2,3,2,5,1,5,4,4,3,4,1,5,2,3,2,3,1,4,2,2,4,6,",
+      "id": "first",
+      "lean_fragment": "0,0,0,1,2,1,2,2,2,3,0,2,2,3,2,5,1,5,4,4,3,4,1,5,2,3,2,3,1,4,2,2,4,6,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2,6,4,3,5,6,2,6,4,5,6,4,2,7,3,5,4,3,2,7,4,3,4,4,1,5,4,2,4,5,1,5,2,3,",
+      "id": "middle",
+      "lean_fragment": "2,6,4,3,5,6,2,6,4,5,6,4,2,7,3,5,4,3,2,7,4,3,4,4,1,5,4,2,4,5,1,5,2,3,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4,3,1,5,4,6,7,7,3,10,4,4,7,5,2,9,5,5,5,4,2,8,4,5,6,6,4,8,5,5,7",
+      "id": "last",
+      "lean_fragment": "4,3,1,5,4,6,7,7,3,10,4,4,7,5,2,9,5,5,5,4,2,8,4,5,6,6,4,8,5,5,7",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "range(1, 100)",
+      "id": "size",
+      "lean_fragment": "israelPrinted.length = 99",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "number of ways",
+      "id": "count",
+      "lean_fragment": "israelPrinted.get i = (israelAddends (i.val + 1)).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "22 = 5 + 17 = 11 + 11 = 17 + 5 = 19 + 3",
+      "id": "example",
+      "lean_fragment": "israelAddends 22 = [5, 11, 17, 19]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-454326422d05945d1d3b3165246bf4f2981dd7aa",
+  "reading": {
+    "en": {
+      "contribution": "The digit criterion checks every summand and gives exact counts even when several pairs work.",
+      "credit": "Robert Israel gave the counts, the Maple program and the example in A391563. Michel Marcus and Michael S. Branicky supplied the digit tests in PARI and Python. I state the test as equality of two lists of first summands.",
+      "motivation": "How can one count without searching for an unbounded second prime?",
+      "statement": "For a positive integer $r$, let $R(r)$ be the integer obtained by reversing its usual decimal digits. For $n\\ge1$, let $a(n)$ count ordered pairs $(p,q)$ with $p+q=n$, where $p$ is prime and $q=R(r)$ for some prime $r$. The number $q$ need not be prime. Equal summands are allowed.\n\nFor each positive $n$, the list of admissible first summands in increasing order is exactly the list of primes $p<n$ in increasing order for which $n-p$ does not end in zero and $R(n-p)$ is prime.\n\nThe counts $a(1),\\ldots,a(99)$ are given below in row order.\n\n$0,0,0,1,2,1,2,2,2,3,0,2,2,3,2,5,1$\n\n$5,4,4,3,4,1,5,2,3,2,3,1,4,2,2,4,6$\n\n$2,6,4,3,5,6,2,6,4,5,6,4,2,7,3,5,4$\n\n$3,2,7,4,3,4,4,1,5,4,2,4,5,1,5,2,3$\n\n$4,3,1,5,4,6,7,7,3,10,4,4,7,5,2,9,5$\n\n$5,5,4,2,8,4,5,6,6,4,8,5,5,7$\n\nFor $22$ the complete list of pairs is $(5,17),(11,11),(17,5),(19,3)$.",
+      "title": "Counting representations by a prime and a reversed prime"
+    },
+    "zh": {
+      "contribution": "数位判定逐个检验加数，在有多组表示时也能核对确切数目。",
+      "credit": "Robert Israel 在 A391563 给出计数、Maple 程序和例子。Michel Marcus 的 PARI 程序与 Michael S. Branicky 的 Python 程序给出数位判定。这里将判定写成两种第一加数列表相等。",
+      "motivation": "怎样在有限个候选第一加数中确定全部表示？",
+      "statement": "对正整数 $r$，把通常十进制写法中的数字倒过来读，所得整数记为 $R(r)$。对正整数 $n$，令 $a(n)$ 为满足 $p+q=n$ 的有序对 $(p,q)$ 的个数，其中 $p$ 是素数，且存在素数 $r$ 使得 $q=R(r)$。不要求 $q$ 是素数，允许两个加数相等。\n\n对每个正整数 $n$，把所有合格的第一加数从小到大列出，恰好得到满足以下条件的素数 $p<n$ 的递增列表。差 $n-p$ 的末位非零，且 $R(n-p)$ 是素数。\n\n逐行读出 $a(1),\\ldots,a(99)$ 的数值如下。\n\n$0,0,0,1,2,1,2,2,2,3,0,2,2,3,2,5,1$\n\n$5,4,4,3,4,1,5,2,3,2,3,1,4,2,2,4,6$\n\n$2,6,4,3,5,6,2,6,4,5,6,4,2,7,3,5,4$\n\n$3,2,7,4,3,4,4,1,5,4,2,4,5,1,5,2,3$\n\n$4,3,1,5,4,6,7,7,3,10,4,4,7,5,2,9,5$\n\n$5,5,4,2,8,4,5,6,6,4,8,5,5,7$\n\n当 $n=22$ 时，全部有序对为 $(5,17),(11,11),(17,5),(19,3)$。",
+      "title": "一个素数与一个反写素数之和的表示数"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-182824-75AF-IsraelReversedPrimeRepresentationCounts",
+  "review_scope": {
+    "boundary_cases": "The first list selects prime first summands below the input by existence. The second filters the same candidates by remainder and reversed difference. Both retain increasing order. Each first summand fixes the second. Position zero corresponds to input one. The four first summands at twenty two fix the four pairs.",
+    "correspondence": {
+      "conclusion": "The lists agree at every index. Each displayed count and the complete example are correct.",
+      "correspondence": "Natural numbers cover all positive inputs. Nat.digits lists decimal digits in increasing order of place value. Reversing this list and applying Nat.ofDigits in the same base gives the required reversal. A prime cannot end in zero. The first list selects prime first summands below the input by existence. The second filters the same candidates by remainder and reversed difference. Both retain increasing order. Each first summand fixes the second. Position zero corresponds to input one. The four first summands at twenty two fix the four pairs.",
+      "definitions": "Use base ten without padding. Count each ordered pair once. The digit test applies for every positive $n$. The displayed counts stop at $99$.",
+      "hypotheses": "All positive inputs for the list equality and the first ninety nine inputs for the table.",
+      "reviewer": "site-review-o0geueB17uTJuTFBCwILt1ldolmKzOC4eoGQSls6dCg",
+      "scope": "The first list selects prime first summands below the input by existence. The second filters the same candidates by remainder and reversed difference. Both retain increasing order. Each first summand fixes the second. Position zero corresponds to input one. The four first summands at twenty two fix the four pairs.",
+      "source_statement": "For a positive integer $r$, let $R(r)$ be the integer obtained by reversing its usual decimal digits. For $n\\ge1$, let $a(n)$ count ordered pairs $(p,q)$ with $p+q=n$, where $p$ is prime and $q=R(r)$ for some prime $r$. The number $q$ need not be prime. Equal summands are allowed.\n\nFor each positive $n$, the list of admissible first summands in increasing order is exactly the list of primes $p<n$ in increasing order for which $n-p$ does not end in zero and $R(n-p)$ is prime.\n\nThe counts $a(1),\\ldots,a(99)$ are given below in row order.\n\n$0,0,0,1,2,1,2,2,2,3,0,2,2,3,2,5,1$\n\n$5,4,4,3,4,1,5,2,3,2,3,1,4,2,2,4,6$\n\n$2,6,4,3,5,6,2,6,4,5,6,4,2,7,3,5,4$\n\n$3,2,7,4,3,4,4,1,5,4,2,4,5,1,5,2,3$\n\n$4,3,1,5,4,6,7,7,3,10,4,4,7,5,2,9,5$\n\n$5,5,4,2,8,4,5,6,6,4,8,5,5,7$\n\nFor $22$ the complete list of pairs is $(5,17),(11,11),(17,5),(19,3)$."
+    },
+    "dependencies": "Primality of natural numbers, decimal digits and reversal. Counting uses filtering and indexing of finite lists.",
+    "domains": "Use base ten without padding. Count each ordered pair once. The digit test applies for every positive $n$. The displayed counts stop at $99$.",
+    "nonvacuity": "The count at eleven is zero. Twelve admits five and seven in both orders. At fifteen the pair two and thirteen uses the reversal of thirty one.",
+    "preparer": "site-publication-454326422d05945d1d3b3165246bf4f2981dd7aa",
+    "reviewer": "site-review-o0geueB17uTJuTFBCwILt1ldolmKzOC4eoGQSls6dCg",
+    "source_sha256": "c7ad7db74abecce51b920953ea30a6babb0adaf6cce10091771a28176c23152d",
+    "target_digest": "e36b51b8b4d93bd9c1acf497b2c19fcf7b4d4b7535a8f0fac0527c889c0ae666"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert Israel"
+    ],
+    "locator": "Robert Israel, OEIS A391563, revision forty eight, lines two through five, the initial counts and representation rule. Line eight gives the example. The tests in the programs on lines twenty four and twenty seven give the second description of the count.",
+    "path": "README.md",
+    "prior_credit": "Robert Israel gave the counts, the Maple program and the example in A391563. Michel Marcus and Michael S. Branicky supplied the digit tests in PARI and Python. I state the test as equality of two lists of first summands.",
+    "revision": "454326422d05945d1d3b3165246bf4f2981dd7aa",
+    "sha256": "c7ad7db74abecce51b920953ea30a6babb0adaf6cce10091771a28176c23152d"
+  },
+  "source_digest": "c7ad7db74abecce51b920953ea30a6babb0adaf6cce10091771a28176c23152d",
+  "sources": {
+    "README.md": {
+      "sha256": "c7ad7db74abecce51b920953ea30a6babb0adaf6cce10091771a28176c23152d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Nat.Digits.Defs\n\ndef israelReverse (m : ℕ) : ℕ :=\n  Nat.ofDigits 10 (Nat.digits 10 m).reverse\n\nopen scoped Classical\n\nnoncomputable def israelAddends (n : ℕ) : List ℕ :=\n  (List.range n).filter (fun p => decide (p.Prime ∧\n    ∃ r : ℕ, r.Prime ∧ p + israelReverse r = n))\n\nnoncomputable def israelTest (n : ℕ) : List ℕ :=\n  (List.range n).filter (fun p => decide (p.Prime ∧\n    (n - p) % 10 ≠ 0 ∧ (israelReverse (n - p)).Prime))\n\ndef israelPrinted : List ℕ :=\n  [0,0,0,1,2,1,2,2,2,3,0,2,2,3,2,5,1,5,4,4,3,4,1,5,2,3,2,3,1,4,2,2,4,6,\n   2,6,4,3,5,6,2,6,4,5,6,4,2,7,3,5,4,3,2,7,4,3,4,4,1,5,4,2,4,5,1,5,2,3,\n   4,3,1,5,4,6,7,7,3,10,4,4,7,5,2,9,5,5,5,4,2,8,4,5,6,6,4,8,5,5,7]\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 0 < n → israelAddends n = israelTest n) ∧\n  israelPrinted.length = 99 ∧\n  (∀ i : Fin israelPrinted.length,\n    israelPrinted.get i = (israelAddends (i.val + 1)).length) ∧\n  israelAddends 22 = [5, 11, 17, 19]\n",
+    "state": "preparing",
+    "target_digest": "e36b51b8b4d93bd9c1acf497b2c19fcf7b4d4b7535a8f0fac0527c889c0ae666"
+  },
+  "target_id": "proposition"
+}
